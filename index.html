@@ -46,9 +46,15 @@
 <script>
 const names=['Rhythm Of Nature','NOMERO','Fruit Ground','MAK','Type Specimen','TIME : Korea','Point by Point'],d=document.querySelector('dialog'),grid=document.querySelector('main'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let current=0
-function show(i){current=(i+7)%7;d.querySelector('strong').textContent=names[current];
+const previews=[null,[1,'a1','a3'],null,[3],[4],[5],null]
+function stepPreview(direction){
+ let i=current
+ do {i=(i+direction+names.length)%names.length} while(!previews[i])
+ show(i)
+}
+function show(i){if(!previews[i])return;current=i;d.querySelector('strong').textContent=names[current];
 const pages=document.querySelector('#pages')
-pages.innerHTML=([[0,'a0'],[1,'a1','a3'],[2,'a2'],[3],[4],[5],[6]][current]).map(n=>'<img src="'+n+'.webp" alt="'+names[current]+'">').join('')
+pages.innerHTML=previews[current].map(n=>'<img src="'+n+'.webp" alt="'+names[current]+'">').join('')
 if(!d.open)d.showModal();d.scrollTop=0}
 
-prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);document.querySelector('#exit').onclick=()=>d.close()</script><script src="gallery.js?photos52"></script><script src="opening.js?reveal"></script></body></html>
+prev.onclick=()=>stepPreview(-1);next.onclick=()=>stepPreview(1);document.querySelector('#exit').onclick=()=>d.close()</script><script src="gallery.js?photos52"></script><script src="opening.js?reveal"></script></body></html>
