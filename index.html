@@ -46,13 +46,18 @@
 <script>
 const names=['Rhythm Of Nature','NOMERO','Fruit Ground','MAK','Type Specimen','TIME : Korea','Point by Point'],d=document.querySelector('dialog'),grid=document.querySelector('main'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let current=0
-const previews=[null,[1,'a1','a3'],null,[3],[4],[5],null]
+const previews=[null,null,null,[3],[4],[5],null]
 function stepPreview(direction){
  let i=current
  do {i=(i+direction+names.length)%names.length} while(!previews[i])
  show(i)
 }
-function show(i){if(!previews[i])return;current=i;d.querySelector('strong').textContent=names[current];
+function show(i){
+ if(i===1){
+  window.open('https://wjdgusdbstjd.github.io/Nomero/','_blank','noopener,noreferrer')
+  return
+ }
+ if(!previews[i])return;current=i;d.querySelector('strong').textContent=names[current];
 const pages=document.querySelector('#pages')
 pages.innerHTML=previews[current].map(n=>'<img src="'+n+'.webp" alt="'+names[current]+'">').join('')
 if(!d.open)d.showModal();d.scrollTop=0}
