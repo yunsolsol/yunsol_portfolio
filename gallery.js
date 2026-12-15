@@ -1,10 +1,9 @@
-const thumbnail=i=>i<6?'photo-'+i+'.jpg':i+'.webp';
+const thumbnail=i=>['photo-0.jpg','photo-1.jpg','photo-2.jpg','photo-4.jpg','photo-5.jpg','6.webp'][i];
 (()=>{
 const info=[
  ['INTERACTION DESIGN','자연의 리듬에 맞춰 실내 가전을','자동으로 조절하는 스마트홈 앱'],
  ['BRAND EXPERIENCE','노메로 제품으로 한 끼를 인증하고','탄소 절감량을 확인하는 브랜드 앱'],
  ['POP-UP IDENTITY','각자의 취향을 조합해 보는','후루츠패밀리 팝업 공간 제안'],
- ['SERVICE DESIGN','내 방식으로 이별을 준비하는','개인 맞춤형 장례 설계 서비스'],
  ['TYPOGRAPHY','세 서체의 특징을 화면마다','다르게 풀어낸 웹 서체 표본집'],
  ['EDITORIAL DESIGN','광고주가 상품을 비교하기 쉽게','구성한 TIME Korea 매체소개서'],
  ['ICON DESIGN','Illustrator로 하나씩 직접 그린','쇼핑 카테고리별 입체 아이콘']
@@ -28,7 +27,7 @@ const backLoop=wire('M5 100V21a17 17 0 0 1 34 0V24 M11 38V26a11 11 0 0 1 22 0V94
 const faceLoop=wire('M39 23V111a14 14 0 0 1-28 0V26','front')
 const cards=names.map((name,i)=>{
  const b=document.createElement('button')
- b.innerHTML=backLoop+'<figure class="'+([0,1,2,6].includes(i)?'crop':'')+'"><img src="'+thumbnail(i)+'" alt="" draggable="false"></figure>'+faceLoop
+ b.innerHTML=backLoop+'<figure class="'+([0,1,2,5].includes(i)?'crop':'')+'"><img src="'+thumbnail(i)+'" alt="" draggable="false"></figure>'+faceLoop
  b.onclick=e=>{
   if(skip&&e.detail)return
   if(active===i)show(i)
@@ -47,7 +46,7 @@ toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 80 40" stroke="currentCol
 const board=document.createElement('div'),caption=document.createElement('div')
 board.id='scatter'
 board.hidden=true
-board.innerHTML='<h2>PROJECT<sup>(07)</sup></h2><div class="prints"></div>'
+board.innerHTML='<h2>PROJECT<sup>(0'+n+')</sup></h2><div class="prints"></div>'
 caption.className='printInfo'
 caption.setAttribute('aria-live','polite')
 board.append(caption)
@@ -64,10 +63,9 @@ function describe(i){
  caption.append(title,body)
  placeCaption()
 }
-// Stagger the two rows by half a column.
 const coords=[
- [.17,.25,-8],[.39,.25,4],[.61,.25,-5],[.83,.25,9],
- [.28,.75,6],[.5,.75,-9],[.72,.75,3]
+ [.22,.25,-8],[.48,.25,4],[.74,.25,-5],
+ [.26,.75,6],[.52,.75,-9],[.78,.75,3]
 ]
 names.forEach((name,i)=>{
  const b=document.createElement('button')

@@ -71,9 +71,7 @@ h1 img{height:100svh;object-fit:contain}
 .history dt{font-variant-numeric:tabular-nums}
 .history small{display:block;font-size:.86em;margin-top:.22em}
 .history ul{padding:0;list-style:none;display:grid;gap:.8em;max-width:23em}
-.history li,.history li span{display:flex;align-items:center;justify-content:space-between;gap:.34em}
-.history i{width:.64em;height:.64em;border-radius:50%;border:1px solid;background:currentColor}
-.history .empty{background:white}
+
 @media(max-width:760px),(max-aspect-ratio:4/5){
 #profile{display:block;padding:0 5vw;font-size:clamp(14px,2.2vw,18px)}
 .identity{height:auto;display:grid;grid-template-columns:28% 1fr;gap:4vw;align-items:center;padding:4svh 0 3svh;border-bottom:1px solid #ddd}

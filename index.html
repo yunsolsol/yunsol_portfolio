@@ -1,5 +1,5 @@
 <!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>솔깃! — Cho Yunsol</title>
-<link rel=stylesheet href=style.css?photos52><style>.site-nav.nav-light{display:none}.site-nav a{letter-spacing:.015em}</style><body>
+<link rel=stylesheet href=style.css?six55><style>.site-nav.nav-light{display:none}.site-nav a{letter-spacing:.015em}</style><body>
 <div class="opening" aria-hidden="true"><div class="paper"></div><svg viewBox="-114 -114 228 228"><path fill="#21221f" d="M0 -113C13 -39 39 -13 113 0C39 13 13 39 0 113C-13 39 -39 13 -113 0C-39 -13 -13 -39 0 -113Z"/></svg><span>솔깃!　<output>000</output>%</span></div>
 <nav class="site-nav" aria-label="주요 메뉴"><a href="#album">HOME</a><a href="#index-stop">PROJECT</a><a href="#profile">PROFILE</a><a href="#contact">CONTACT</a></nav>
 <div id="album"><div id="stage">
@@ -28,7 +28,7 @@
 <div><h3>AWARDS <span>수상경력</span></h3><dl><dt>2026.07</dt><dd>2026 커뮤니케이션디자인 국제어워드 입선 · NOMERO</dd><dt>2024.11</dt><dd>2024 계원예술대학교 졸업작품 심사 · 우수작</dd><dt>2024.11</dt><dd>2024 계원예술대학교 졸업작품 심사 · PT 우수작</dd><dt>2024.07</dt><dd>2024 커뮤니케이션디자인 국제어워드 입선 · Mysty</dd></dl></div>
 <div><h3>EXPERIENCE <span>실무 및 근무 경험</span></h3><dl><dt>2026.03<small>– 현재</small></dt><dd>크리에이티브마스 · 외주 디자이너<small>디지털 광고 및 매체별 베리에이션, 캠페인 웹페이지, 매체소개서 디자인</small></dd><dt>2023.10<small>– 2026.07</small></dt><dd>아비꼬 올림픽공원점 · 아르바이트<small>고객 응대 및 신규 직원 업무 인수인계</small></dd></dl></div>
 <div><h3>ACTIVITIES <span>교내활동</span></h3><dl><dt>2026.09<small>– 현재</small></dt><dd>학과 대표 · 학과 공지 전달 및 교수·학생 간 소통</dd><dt>2026.09<small>– 2026.11</small></dt><dd>졸업준비위원장 · 전공심화 졸업전시 준비 총괄</dd><dt>2025.03<small>– 2025.08</small></dt><dd>교내 멘토링 · 디자인 멘토</dd></dl></div>
-<div><h3>TOOLS <span>사용 도구</span></h3><ul><li>Figma<span role="img" aria-label="5/6"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span></li><li>Illustrator<span role="img" aria-label="5/6"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span></li><li>After Effects<span role="img" aria-label="4/6"><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span></li><li>Photoshop<span role="img" aria-label="3/6"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span></li><li>HTML/CSS<span role="img" aria-label="1/6"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span></li><li>AI<span role="img" aria-label="4/6"><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></span></li></ul></div></div></section>
+<div><h3>TOOLS <span>사용 도구</span></h3><ul><li>Figma</li><li>Illustrator</li><li>After Effects</li><li>Photoshop</li><li>HTML/CSS</li><li>AI</li></ul></div></div></section>
 <footer id="contact">
 <address><strong>CONTACT</strong>
 <a href="mailto:yunsoljo09@gmail.com">yunsoljo09@gmail.com</a>
@@ -44,9 +44,9 @@
 </footer>
 <dialog><div class=row><button id=prev>← 이전</button><strong></strong><button id=next>다음 →</button><button id=exit>닫기 ×</button></div><div id=pages></div></dialog>
 <script>
-const names=['Rhythm Of Nature','NOMERO','Fruit Ground','MAK','Type Specimen','TIME : Korea','Point by Point'],d=document.querySelector('dialog'),grid=document.querySelector('main'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const names=['Rhythm Of Nature','NOMERO','Fruit Ground','Type Specimen','TIME : Korea','Point by Point'],d=document.querySelector('dialog'),grid=document.querySelector('main'),motion=matchMedia('(prefers-reduced-motion: reduce)')
 let current=0
-const previews=[null,null,null,[3],[4],[5],null]
+const previews=[null,null,null,[4],[5],null]
 function stepPreview(direction){
  let i=current
  do {i=(i+direction+names.length)%names.length} while(!previews[i])
@@ -62,4 +62,4 @@ const pages=document.querySelector('#pages')
 pages.innerHTML=previews[current].map(n=>'<img src="'+n+'.webp" alt="'+names[current]+'">').join('')
 if(!d.open)d.showModal();d.scrollTop=0}
 
-prev.onclick=()=>stepPreview(-1);next.onclick=()=>stepPreview(1);document.querySelector('#exit').onclick=()=>d.close()</script><script src="gallery.js?photos52"></script><script src="opening.js?reveal"></script></body></html>
+prev.onclick=()=>stepPreview(-1);next.onclick=()=>stepPreview(1);document.querySelector('#exit').onclick=()=>d.close()</script><script src="gallery.js?six55"></script><script src="opening.js?reveal"></script></body></html>
