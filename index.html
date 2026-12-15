@@ -42,24 +42,10 @@
 </div>
 <img class="footer-clip" src="clip.webp" width="1075" height="1463" alt="">
 </footer>
-<dialog><div class=row><button id=prev>← 이전</button><strong></strong><button id=next>다음 →</button><button id=exit>닫기 ×</button></div><div id=pages></div></dialog>
 <script>
-const names=['Rhythm Of Nature','NOMERO','Fruit Ground','Type Specimen','TIME : Korea','Point by Point'],d=document.querySelector('dialog'),grid=document.querySelector('main'),motion=matchMedia('(prefers-reduced-motion: reduce)')
-let current=0
-const previews=[null,null,null,[4],[5],null]
-function stepPreview(direction){
- let i=current
- do {i=(i+direction+names.length)%names.length} while(!previews[i])
- show(i)
-}
+const names=['Rhythm Of Nature','NOMERO','Fruit Ground','한땀. 한땀!','TIME Korea'],motion=matchMedia('(prefers-reduced-motion: reduce)')
 function show(i){
- if(i===1){
-  window.open('./nomero.html?from=portfolio','_blank','noopener,noreferrer')
-  return
- }
- if(!previews[i])return;current=i;d.querySelector('strong').textContent=names[current];
-const pages=document.querySelector('#pages')
-pages.innerHTML=previews[current].map(n=>'<img src="'+n+'.webp" alt="'+names[current]+'">').join('')
-if(!d.open)d.showModal();d.scrollTop=0}
-
-prev.onclick=()=>stepPreview(-1);next.onclick=()=>stepPreview(1);document.querySelector('#exit').onclick=()=>d.close()</script><script src="gallery.js?prints56"></script><script src="opening.js?reveal"></script></body></html>
+ history.replaceState({project:i,spread:!document.querySelector('#scatter').hidden},'','#index-stop')
+ location.href=['rhythm','nomero','fruit','point','time'][i]+'.html'
+}
+</script><script src="gallery.js?five-v1"></script><script src="opening.js?reveal"></script></body></html>

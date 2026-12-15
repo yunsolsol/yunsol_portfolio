@@ -1,12 +1,11 @@
-const thumbnail=i=>['photo-0.jpg','photo-1.jpg','photo-2.jpg','photo-4.jpg','photo-5.jpg','6.webp'][i];
+const thumbnail=i=>['photo-0.jpg','photo-1.jpg','photo-2.jpg','6.webp','photo-5.jpg'][i];
 (()=>{
 const info=[
  ['INTERACTION DESIGN','자연의 리듬에 맞춰 실내 가전을','자동으로 조절하는 스마트홈 앱'],
  ['BRAND EXPERIENCE','노메로 제품으로 한 끼를 인증하고','탄소 절감량을 확인하는 브랜드 앱'],
  ['POP-UP IDENTITY','각자의 취향을 조합해 보는','후루츠패밀리 팝업 공간 제안'],
- ['TYPOGRAPHY','세 서체의 특징을 화면마다','다르게 풀어낸 웹 서체 표본집'],
+ ['ICON DESIGN','Illustrator로 하나씩 직접 그린','쇼핑 카테고리별 입체 아이콘'],
  ['EDITORIAL DESIGN','광고주가 상품을 비교하기 쉽게','구성한 TIME Korea 매체소개서'],
- ['ICON DESIGN','Illustrator로 하나씩 직접 그린','쇼핑 카테고리별 입체 아이콘']
 ]
 function description(el,i){
  el.replaceChildren(...info[i].slice(1).map(line=>{
@@ -18,7 +17,7 @@ function description(el,i){
 }
 const work=document.querySelector('#work'),rail=document.querySelector('#rail'),meta=document.querySelector('#meta'),counter=document.querySelector('#position')
 const n=names.length,wrap=x=>((x%n)+n)%n,offset=x=>wrap(x+n/2)-n/2
-let pos=0,target=0,active=-1,anim,drag,skip=false
+let pos=history.state?.project??0,target=pos,active=-1,anim,drag,skip=false
 function wire(path,side){
  const strokes=[[5.2,'#46484c',0],[4.5,'#999da1',0],[3.1,'#d6d8da',-.32],[1.35,'#fff',-.85]]
  return '<svg class="wire '+side+'" aria-hidden="true" viewBox="0 0 44 134" fill="none" stroke-linecap="round">'+strokes.map(([width,color,t])=>'<path d="'+path+'" transform="translate('+t+' '+t+')" stroke="'+color+'" stroke-width="'+width+'"/>').join('')+'</svg>'
@@ -27,7 +26,7 @@ const backLoop=wire('M5 100V21a17 17 0 0 1 34 0V24 M11 38V26a11 11 0 0 1 22 0V94
 const faceLoop=wire('M39 23V111a14 14 0 0 1-28 0V26','front')
 const cards=names.map((name,i)=>{
  const b=document.createElement('button')
- b.innerHTML=backLoop+'<figure class="'+([0,1,2,5].includes(i)?'crop':'')+'"><img src="'+thumbnail(i)+'" alt="" draggable="false"></figure>'+faceLoop
+ b.innerHTML=backLoop+'<figure class="'+([0,1,2,3].includes(i)?'crop':'')+'"><img src="'+thumbnail(i)+'" alt="" draggable="false"></figure>'+faceLoop
  b.onclick=e=>{
   if(skip&&e.detail)return
   if(active===i)show(i)
@@ -65,7 +64,7 @@ function describe(i){
 }
 const coords=[
  [.22,.25,-8],[.48,.25,4],[.74,.25,-5],
- [.26,.75,6],[.52,.75,-9],[.78,.75,3]
+ [.36,.75,-6],[.64,.75,5]
 ]
 names.forEach((name,i)=>{
  const b=document.createElement('button')
@@ -73,10 +72,10 @@ names.forEach((name,i)=>{
  b.innerHTML='<img src="'+thumbnail(i)+'" alt=""><span>0'+(i+1)+'.</span>'
  let preview=false
  b.onpointerenter=e=>{if(e.pointerType==='mouse')describe(i)}
- b.onpointerleave=e=>{if(e.pointerType==='mouse'&&!d.open&&picked===i)describe(-1)}
+ b.onpointerleave=e=>{if(e.pointerType==='mouse'&&picked===i)describe(-1)}
  b.onpointerdown=e=>{preview=e.pointerType==='touch'&&picked!==i}
  b.onfocus=()=>describe(i)
- b.onblur=()=>{if(picked===i&&!d.open)describe(-1)}
+ b.onblur=()=>{if(picked===i)describe(-1)}
  b.onclick=e=>{describe(i);if(!preview||!e.detail)show(i);preview=false}
  board.querySelector('.prints').append(b)
 })
@@ -247,10 +246,10 @@ function release(e){
  drag=null
 }
 rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=release
-d.addEventListener('close',()=>{go(target+offset(current-target))})
 window.addEventListener('resize',render)
 window.addEventListener('scroll',render,{passive:true})
 motion.addEventListener('change',render)
+if(history.state?.spread)toggle.click()
 render()
 })()
 

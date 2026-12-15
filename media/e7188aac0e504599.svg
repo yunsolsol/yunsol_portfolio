@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="201.986" height="99.0994" viewBox="0 0 201.986 99.0994" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector 211" filter="url(#filter0_gf_0_50)">
+<path d="M12.4224 73.7769L163.134 86.6771L189.564 23.7494L67.7988 12.4224L12.4224 73.7769Z" fill="#B4ADAA"/>
+</g>
+<defs>
+<filter id="filter0_gf_0_50" x="0" y="0" width="201.986" height="99.0995" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.875435471534729 0.875435471534729" numOctaves="3" seed="7805" />
+<feDisplacementMap in="shape" scale="5.7114434242248535" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_50">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+<feGaussianBlur stdDeviation="6.21119" result="effect2_foregroundBlur_0_50"/>
+</filter>
+</defs>
+</svg>
