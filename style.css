@@ -191,7 +191,7 @@ body{margin-bottom:0}
  #contact button:disabled,#contact button:disabled span{cursor:url(pointer.svg?spark) 13 13,auto}
 }
 
-#home .signature{font:400 clamp(11px,.94vw,18px)/1.52 var(--type);letter-spacing:-.035em;white-space:nowrap}
+#home .signature{font:300 clamp(11px,.94vw,18px)/1.52 var(--type);letter-spacing:-.035em;white-space:nowrap}
 .site-nav{position:fixed;top:3svh;right:3vw;z-index:30;display:flex;gap:2vw;align-items:center;background:transparent;color:#dedde0;mix-blend-mode:difference;font:500 clamp(12px,1.1vw,21px)/1.52 var(--type);letter-spacing:-.035em;transition:top .22s ease}
 .site-nav a{display:flex;align-items:center;height:3.04em}
 body.scrolled .site-nav{top:6px}
