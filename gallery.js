@@ -120,7 +120,7 @@ function layPrints(p,w,h,sx,sy,width,selected){
   const f=ease((p-.12-i*.021)/.69)
   const order=offset(i-selected)
   const [a,c,angle]=stack[order+3]
-  const end=Math.min(w*.163,room*.254)
+  const end=Math.min(w*.278,room*.35)
   const size=width+(end-width)*f
   const dx=(sx+a*width)*(1-f)+((x-.5)*w)*f
   const dy=(sy+c*width)*(1-f)+(inset+room*y-h*.5)*f
