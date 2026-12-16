@@ -1,4 +1,4 @@
-const thumbnail=i=>['photo-0.jpg','photo-1.jpg','photo-2.jpg','6.webp','photo-5.jpg'][i];
+const thumbnail=i=>['photo-0.jpg','photo-1.jpg','cover-fruit-ground.webp','cover-handdam.webp','photo-5.jpg'][i];
 (()=>{
 const info=[
  ['INTERACTION DESIGN','자연의 리듬에 맞춰 실내 가전을','자동으로 조절하는 스마트홈 앱'],
