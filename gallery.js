@@ -148,9 +148,9 @@ function render(){
  const p=motion.matches?Number(raw>.5):Math.max(0,Math.min(1,raw))
  const move=ease((p-.14)/.48),lift=ease((p-.07)/.22),open=p>.985
  const portrait=w<=h
- const sx=portrait?0:-.325*w,sy=portrait?.176*h:.042*h
- const width=portrait?Math.min(.39*w,.257*h):Math.min(.218*w,.38*h)
- const cw=(portrait?.34:.38)*width
+ const sx=0,sy=portrait?.12*h:.10*h
+ const width=portrait?Math.min(.56*w,.30*h):Math.min(.19*w,.34*h)
+ const cw=.35*width
  home.style.opacity=1-ease((p-.08)/.32)
  home.inert=p>.35
  stackOpen.disabled=p>.14
