@@ -46,3 +46,8 @@
 #home .signature span:last-child{text-align:right}
 @media(max-width:700px) and (max-aspect-ratio:1/1){#home{--cover-text:clamp(13px,3.3vw,17px);--cover-mark:clamp(36px,10vw,49px)}#home .wordmark{top:12svh;gap:3px}#home .spark{width:16px}#home .folio{top:22svh}#home .signature{inset-inline:4vw;bottom:3svh;font-size:clamp(9px,2.6vw,13px);gap:4px}}
 @media(prefers-reduced-motion:no-preference){#home .spark{animation:cover-spark 5s 2.5s infinite ease-in-out}@keyframes cover-spark{0%,76%,100%{transform:rotate(0) scale(1)}85%{transform:rotate(14deg) scale(.78)}92%{transform:rotate(-6deg) scale(1.1)}}}
+
+/* Exact Gmarket glyph outlines, independent of client font loading and text trimming. */
+#home .wordmark{gap:calc(5 * var(--cover-unit))}
+#home .cover-word{display:block;flex:none;width:calc(2.141 * var(--cover-mark));height:auto;aspect-ratio:2141/888;color:#20211e;fill:#20211e;text-box-trim:none;visibility:visible;opacity:1}
+@media(max-width:700px) and (max-aspect-ratio:1/1){#home .wordmark{gap:3px}}
